@@ -49,3 +49,22 @@ docs/
 ## Current Status
 
 🚧 Under active development
+
+## Environment Variables
+
+Create local `.env` files from the provided templates:
+
+- `frontend/.env` from `frontend/.env.example`
+- `backend/.env` from `backend/.env.example`
+
+### Backend (`backend/.env`)
+
+- `MONGO_URI`: MongoDB connection string
+- `JWT_SECRET`: Secret key used to sign JWT tokens
+- `PORT`: Backend server port
+- `CLIENT_URL`: Frontend URL allowed to access backend APIs
+
+### Frontend (`frontend/.env`)
+
+- `VITE_API_URL`: Base URL for backend API requests
+- `VITE_RAZORPAY_KEY`: Razorpay public key for client-side payments
