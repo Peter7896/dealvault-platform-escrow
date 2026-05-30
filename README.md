@@ -60,7 +60,7 @@ Create local `.env` files from the provided templates:
 ### Backend (`backend/.env`)
 
 - `MONGO_URI`: MongoDB connection string
-- `JWT_SECRET`: Secret key used to sign JWT tokens
+- `JWT_SECRET`: Secret key used to sign JWT tokens (use a cryptographically secure random value of at least 32 bytes / 256 bits, which becomes 64 characters when hex-encoded; generate one with `openssl rand -hex 32`)
 - `PORT`: Backend server port
 - `CLIENT_URL`: Frontend URL allowed to access backend APIs
 
