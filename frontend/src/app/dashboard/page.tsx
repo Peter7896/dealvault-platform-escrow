@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useRouter } from 'next/navigation';
 import {
   Linkedin, Twitter, Globe, Github, LogOut,
-  Check, Loader2, User as UserIcon
+  Check, Loader2, LayoutDashboard, User as UserIcon
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -180,6 +180,13 @@ export default function DashboardPage() {
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium transition-colors"
                   >
                     Switch to Contributor
+                  </button>
+                  <button
+                    onClick={() => router.push('/maintainer')}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 text-xs font-medium transition-colors"
+                  >
+                    <LayoutDashboard className="w-3 h-3" />
+                    Maintainer Dashboard
                   </button>
                   <button
                     onClick={() => router.push('/bounties')}

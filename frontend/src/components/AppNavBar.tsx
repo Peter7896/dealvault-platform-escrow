@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
-import { ChevronDown, Briefcase, GitBranch, LogOut, User, Wallet, Lock, HelpCircle, Clock, Newspaper, ExternalLink } from 'lucide-react';
+import { ChevronDown, Briefcase, GitBranch, LayoutDashboard, LogOut, User, Wallet, Lock, HelpCircle, Clock, Newspaper, ExternalLink } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -27,7 +27,8 @@ export default function AppNavBar() {
   const navItems = [
     { id: 'financial', label: 'Financial', icon: Wallet, href: '/financial' },
     { id: 'explore', label: 'Explore Issues', icon: GitBranch, href: '/bounties' },
-    { id: 'applications', label: 'My Applications', icon: Briefcase, href: '/bounties/my' }
+    { id: 'applications', label: 'My Applications', icon: Briefcase, href: '/bounties/my' },
+    { id: 'maintainer', label: 'Maintainer', icon: LayoutDashboard, href: '/maintainer' }
   ];
 
   return (
@@ -39,7 +40,7 @@ export default function AppNavBar() {
         </div>
 
         {/* CENTER — Nav items */}
-        <div className="flex items-center justify-center gap-1">
+        <div className="hidden md:flex items-center justify-center gap-1">
           {navItems.map((item) => (
             <button
               key={item.id}
@@ -118,7 +119,7 @@ export default function AppNavBar() {
               {/* Maintainer App */}
               <div className="p-2 border-b border-gray-100">
                 <button
-                  onClick={() => { router.push('/dashboard'); setProfileOpen(false); }}
+                  onClick={() => { router.push('/maintainer'); setProfileOpen(false); }}
                   className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
                 >
                   <Lock className="w-4 h-4 text-gray-500" />

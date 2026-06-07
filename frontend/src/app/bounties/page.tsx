@@ -86,6 +86,7 @@ export default function BountiesPage() {
             { label: 'Financial', icon: Wallet, href: '/financial' },
             { label: 'Explore Issues', icon: GitBranch, href: '/bounties', active: true },
             { label: 'My Applications', icon: Inbox, href: '/bounties/my' },
+            { label: 'Maintainer', icon: LayoutDashboard, href: '/maintainer' },
           ].map(({ label, icon: Icon, href, active }) => (
             <button
               key={label}
@@ -163,6 +164,14 @@ export default function BountiesPage() {
 
                 {/* Maintainer App */}
                 <div className="p-2 border-b border-gray-100">
+                  <button
+                    onClick={() => { router.push('/maintainer'); setProfileOpen(false); }}
+                    className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
+                  >
+                    <LayoutDashboard className="w-4 h-4 text-gray-500" />
+                    <span>Maintainer</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-gray-400 ml-auto" />
+                  </button>
                   <button
                     onClick={() => { router.push('/financial'); setProfileOpen(false); }}
                     className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
